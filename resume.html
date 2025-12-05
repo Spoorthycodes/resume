@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spoorthy - Resume</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- jsPDF & html2canvas -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    * {margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif;}
+    body {background: #f0f4f8; display: flex; justify-content: center; padding: 20px; color: #333; position: relative;}
+
+    /* Download Button */
+    .download-btn {
+      position: fixed; top: 20px; right: 20px;
+      background: #ff6b6b; color: white; padding: 12px 20px; border: none; border-radius: 50px;
+      cursor: pointer; font-size: 14px; display: flex; align-items: center; gap: 8px; transition: 0.3s ease; z-index: 1000;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+    .download-btn:hover {background: #ff4757; transform: translateY(-2px);}
+    @media print {.download-btn {display: none;}}
+
+    /* Resume Container */
+    .resume {
+      display: flex; max-width: 1000px; width: 100%; background: #fff; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    .resume:hover {transform: scale(1.01);}
+
+    /* Sidebar */
+    .sidebar {
+      width: 35%; padding: 30px; text-align: center;
+      background: linear-gradient(to bottom, #6c8ebf, #88b0f0);
+      color: #fff;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .sidebar img {width: 150px; height: 150px; border-radius: 50%; object-fit: cover; margin-bottom: 20px; border: 4px solid #fff; transition: transform 0.3s ease;}
+    .sidebar img:hover {transform: scale(1.05);}
+    .sidebar h2 {font-size: 16px; margin: 20px 0 10px; color: #fff; border-bottom: 2px solid rgba(255,255,255,0.5); display: inline-block; padding-bottom: 3px;}
+    .sidebar p, .sidebar li {font-size: 14px; margin: 5px 0; color: #f1f1f1;}
+    ul {list-style: none; padding-left: 0;}
+
+    /* Skills & Languages */
+    .bar-container {height: 8px; background: rgba(255,255,255,0.3); border-radius: 5px; margin: 5px 0 12px; overflow: hidden;}
+    .bar {height: 100%; border-radius: 5px; width: 0; transition: width 2s ease-in-out;}
+    .bar.python {background: #ffd43b;}
+    .bar.java {background: #5382a1;}
+    .bar.cpp {background: #00599c;}
+    .bar.js {background: #f0db4f;}
+    .bar.html {background: #e34f26;}
+    .bar.css {background: #264de4;}
+    .bar.react {background: #61dafb;}
+
+    .interests-icons {display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; font-size: 28px; margin-top: 10px;}
+
+    /* Main Content */
+    .main-content {width: 65%; padding: 40px; background: #fff;}
+    .main-content h1 {font-size: 36px; font-weight: 700; color: #2f3e46;}
+    .main-content h3 {font-size: 18px; font-weight: 500; margin-bottom: 25px; color: #555;}
+    section {margin-bottom: 30px;}
+    section h2 {font-size: 20px; font-weight: 700; margin-bottom: 20px; background: #ff6b6b; color: #fff; padding: 8px 15px; border-radius: 8px; display: inline-block;}
+
+    /* Entries Styling (Premium Cards) */
+    .entry {
+      margin-bottom: 20px;
+      padding: 15px 20px;
+      border-radius: 12px;
+      background: #f8f9fa;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .entry:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    }
+    .entry h4 {font-size: 16px; font-weight: 600; margin-bottom: 5px; color: #2f3e46;}
+    .entry span {font-size: 13px; color: #777; display: block; margin-bottom: 8px;}
+    .entry ul {list-style: disc inside; margin-left: 10px;}
+
+    /* Coding Profiles Buttons */
+    .coding-profiles a {
+      display: inline-flex; align-items: center; margin: 5px 10px 5px 0; padding: 8px 16px;
+      border: 1px solid #ff6b6b; border-radius: 30px; text-decoration: none; color: #ff6b6b;
+      font-size: 14px; transition: all 0.3s ease; font-weight: 500;
+    }
+    .coding-profiles a i {margin-right: 8px; font-size: 16px;}
+    .coding-profiles a:hover {background: #ff6b6b; color: #fff;}
+    .coding-profiles a:hover i {color: #fff;}
+  </style>
+</head>
+<body>
+
+<button class="download-btn" onclick="downloadPDF()"><i class="fa-solid fa-download"></i> Download PDF</button>
+
+<div class="resume" id="resume">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <img src="c:\Users\Indushree S\OneDrive\Documents\WhatsApp Image 2025-09-23 at 19.04.49_015612f7.jpg ", alt="Spoorthy">
+     <div class="contact">
+      <h2>Contact</h2>
+      <p>📞 +91 9019513793</p>
+      <p>✉ eng24cs0241</p>
+      <p>📍 Harohalli, Bengaluru</p>
+    </div>
+    <div class="career">
+      <h2>Career Objective</h2>
+      <p>"Seeking an opportunity to apply my problem-solving and analytical skills as an engineering student, while gaining practical experience and contributing to organizational success."</p>
+    </div>
+
+    <div class="languages">
+      <h2>Languages</h2>
+      <p>English</p><div class="bar-container"><div class="bar" data-width="100%"></div></div>
+      <p>Hindi</p><div class="bar-container"><div class="bar" data-width="90%"></div></div>
+      <p>Kannada</p><div class="bar-container"><div class="bar" data-width="85%"></div></div>
+    </div>
+
+    <div class="skills">
+      <h2>Technical Skills</h2>
+      <p>Python</p><div class="bar-container"><div class="bar python" data-width="95%"></div></div>
+      <p>Java</p><div class="bar-container"><div class="bar java" data-width="90%"></div></div>
+      <p>C++</p><div class="bar-container"><div class="bar cpp" data-width="85%"></div></div>
+      <p>JavaScript</p><div class="bar-container"><div class="bar js" data-width="85%"></div></div>
+      <p>HTML</p><div class="bar-container"><div class="bar html" data-width="95%"></div></div>
+      <p>CSS</p><div class="bar-container"><div class="bar css" data-width="90%"></div></div>
+      <p>React</p><div class="bar-container"><div class="bar react" data-width="80%"></div></div>
+    </div>
+
+    <div class="skills">
+      <h2>Soft Skills</h2>
+      <ul>
+        <li>Problem-Solving & Logical Thinking</li>
+        <li>Teamwork & Collaboration</li>
+        <li>Communication & Presentation</li>
+        <li>Adaptability & Quick Learner</li>
+        <li>Time Management</li>
+      </ul>
+    </div>
+
+    <div class="interests">
+      <h2>Interests</h2>
+      <div class="interests-icons">
+        <span>🤖</span>
+        <span>💻</span>
+        <span>📚</span>
+        <span>⚽</span>
+        <span>🎶</span>
+        <span>📷</span>
+      </div>
+      <p style="margin-top:10px; font-size:14px;">Artificial Intelligence & Machine Learning (exploring algorithms, models, research)</p>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <h1>Spoorthy R</h1>
+    <h3>Engineering Student | Aspiring Software Developer</h3>
+
+    <section>
+      <h2>Education</h2>
+      <div class="entry">
+        <h4>Bachelor of Engineering (Computer Science)</h4>
+        <span>Dayananda Sagar University, Bengaluru | 2025 – Present</span>
+        <ul>
+          <li>Currently pursuing Computer Science Engineering</li>
+          <li>Exploring Artificial Intelligence & Machine Learning</li>
+          <li>Focused on Software Development & Problem Solving</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <h4>pcmb in science</h4>
+        <span>Masters pu college, Hassan | 2023</span>
+        <ul>
+          <li>graduated with distinction</li>
+          <li>Strong foundation in c++</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <h4>High School</h4>
+        <span>Bethesda High School, Hassan | 2021</span>
+        <ul>
+          <li>Graduated with distinction</li>
+          <li>Active in events & social awareness activities</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Certifications</h2>
+      <div class="entry">
+        <ul>
+          <li>NPTEL Certification in Python Programming</li>
+          <li>Coursera: Machine Learning by Andrew Ng</li>
+          <li>Introduction to Web Development (HTML, CSS, JS) – Udemy</li>
+          <li>Hackathon Participation & Coding Challenge Certifications</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Coding Profiles</h2>
+      <div class="coding-profiles">
+        <a href="https://github.com/yourusername" target="_blank"><i class="fab fa-github"></i>GitHub</a>
+        <a href="https://leetcode.com/yourusername" target="_blank"><i class="fa-solid fa-code"></i>LeetCode</a>
+        <a href="https://www.hackerrank.com/yourusername" target="_blank"><i class="fab fa-hackerrank"></i>HackerRank</a>
+        <a href="https://codeforces.com/profile/yourusername" target="_blank"><i class="fa-solid fa-terminal"></i>Codeforces</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects & Experience</h2>
+      <div class="entry">
+        <h4>Mini Projects</h4>
+        <span>Academic Projects</span>
+        <ul>
+          <li>Worked on C, C++ and Python-based applications</li>
+          <li>Developed small-scale web apps using HTML, CSS, JavaScript, React</li>
+          <li>Database-driven mini apps using MySQL & MongoDB</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <h4>Learning Experience</h4>
+        <span>Self Projects & Online Courses</span>
+        <ul>
+          <li>Exploring AI/ML algorithms and applications</li>
+          <li>Practicing coding challenges (DSA & OOP concepts)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Volunteer</h2>
+      <div class="entry">
+        <h4>Community Participation</h4>
+        <span>Workshops & Events</span>
+        <ul>
+          <li>Actively engaged in coding hackathons</li>
+          <li>Participated in open-source contributions</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  // Download PDF
+  async function downloadPDF() {
+    const resume = document.getElementById("resume");
+    const { jsPDF } = window.jspdf;
+    const canvas = await html2canvas(resume, { scale: 2 });
+    const imgData = canvas.toDataURL("image/png");
+    const pdf = new jsPDF("p", "pt", "a4");
+    const imgProps = pdf.getImageProperties(imgData);
+    const pdfWidth = pdf.internal.pageSize.getWidth() - 40;
+    const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+    pdf.addImage(imgData, "PNG", 20, 20, pdfWidth, pdfHeight);
+    pdf.save("raisa_begum_Resume.pdf");
+  }
+
+  // Animate skill bars on scroll
+  const bars = document.querySelectorAll('.bar');
+  function animateBars() {
+    bars.forEach(bar => {
+      const rect = bar.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 50) {
+        bar.style.width = bar.getAttribute('data-width');
+      }
+    });
+  }
+  window.addEventListener('scroll', animateBars);
+  window.addEventListener('load', animateBars);
+</script>
+
+</body>
+</html>
